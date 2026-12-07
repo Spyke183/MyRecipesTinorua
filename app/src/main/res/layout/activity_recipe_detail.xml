@@ -8,6 +8,10 @@
         <variable name="loading" type="boolean" />
         <variable name="recipe" type="com.example.myrecipestinorua.data.remote.RecipeDetail" />
         <variable name="ingredients" type="String" />
+        <variable name="calories" type="String" />
+        <variable name="scoreLabel" type="String" />
+        <variable name="scoreColor" type="int" />
+        <variable name="scoreValue" type="float" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -65,6 +69,34 @@
                     android:text="@{@string/recipe_country(recipe.strCountry)}"
                     android:textSize="@dimen/recipe_detail_text"
                     tools:text="Pays : United Kingdom" />
+
+                <TextView
+                    android:id="@+id/nutri_score_title_tv"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="@string/nutri_score_title"
+                    android:textSize="@dimen/section_title_text"
+                    android:textStyle="bold" />
+
+                <com.example.myrecipestinorua.NutriScoreView
+                    android:id="@+id/nutri_score_nsv"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@color/gray_400"
+                    app:scoreColor="@{scoreColor}"
+                    app:scoreLabel="@{scoreLabel ?? ``}"
+                    app:scoreValue="@{scoreValue}" />
+
+                <TextView
+                    android:id="@+id/calories_tv"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@{calories}"
+                    android:textSize="@dimen/recipe_detail_text"
+                    tools:text="≈ 450 kcal par portion (estimation)" />
 
                 <TextView
                     android:id="@+id/ingredients_title_tv"
