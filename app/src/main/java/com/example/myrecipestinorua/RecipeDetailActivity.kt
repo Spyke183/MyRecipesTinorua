@@ -6,6 +6,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.databinding.DataBindingUtil
 import androidx.lifecycle.lifecycleScope
 import com.example.myrecipestinorua.data.remote.IMealDbApi
 import com.example.myrecipestinorua.data.remote.RetrofitClient
@@ -22,8 +23,8 @@ class RecipeDetailActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        binding = ActivityRecipeDetailBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+        // Init data binding
+        binding = DataBindingUtil.setContentView<ActivityRecipeDetailBinding>(this, R.layout.activity_recipe_detail)
         ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
@@ -33,7 +34,6 @@ class RecipeDetailActivity : AppCompatActivity() {
         // Retrieve activity extras
         val recipeId = intent.extras?.getString(RECIPE_ID_EXTRA_KEY) ?: ""
         Log.d(LOGTAG, "recipe id = $recipeId")
-        binding.recipeIdTv.text = recipeId
 
         loadRecipeDetail(recipeId)
     }
@@ -41,13 +41,18 @@ class RecipeDetailActivity : AppCompatActivity() {
     private fun loadRecipeDetail(recipeId: String) {
         val api = RetrofitClient.create(IMealDbApi::class.java)
         lifecycleScope.launch {
+            binding.loading = true
             try {
                 val response = api.getRecipeDetail(recipeId)
                 val recipe = response.meals[0]
+                setTitle(recipe.strMeal)
+                binding.recipe = recipe
                 Log.d(LOGTAG, "Recipe: ${recipe.strMeal}")
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
                 Log.e(LOGTAG, "Unable to load recipe detail", e)
+            } finally {
+                binding.loading = false
             }
         }
     }

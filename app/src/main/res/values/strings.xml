@@ -3,4 +3,7 @@
     <string name="main_activity_title">Categories</string>
     <string name="recipes_activity_title">%1$s Recipes</string>
     <string name="recipe_detail_activity_title">Recipe detail</string>
+    <string name="recipe_category">Catégorie : %1$s</string>
+    <string name="recipe_country">Pays : %1$s</string>
+    <string name="instructions_title">Instructions</string>
 </resources>
