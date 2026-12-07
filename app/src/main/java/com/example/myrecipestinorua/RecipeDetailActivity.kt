@@ -46,6 +46,9 @@ class RecipeDetailActivity : AppCompatActivity() {
                 val response = api.getRecipeDetail(recipeId)
                 val recipe = response.meals[0]
                 setTitle(recipe.strMeal)
+                binding.ingredients = recipe.ingredients().joinToString("\n") { (name, measure) ->
+                    if (measure.isEmpty()) "• $name" else "• $measure $name"
+                }
                 binding.recipe = recipe
                 Log.d(LOGTAG, "Recipe: ${recipe.strMeal}")
             } catch (e: Exception) {
