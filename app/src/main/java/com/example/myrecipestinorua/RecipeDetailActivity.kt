@@ -6,7 +6,12 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import com.example.myrecipestinorua.data.remote.IMealDbApi
+import com.example.myrecipestinorua.data.remote.RetrofitClient
 import com.example.myrecipestinorua.databinding.ActivityRecipeDetailBinding
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 
 const val RECIPE_ID_EXTRA_KEY = "recipe_id_extra_key"
 
@@ -26,8 +31,24 @@ class RecipeDetailActivity : AppCompatActivity() {
         }
 
         // Retrieve activity extras
-        val recipeId = intent.extras?.getString(RECIPE_ID_EXTRA_KEY)
+        val recipeId = intent.extras?.getString(RECIPE_ID_EXTRA_KEY) ?: ""
         Log.d(LOGTAG, "recipe id = $recipeId")
         binding.recipeIdTv.text = recipeId
+
+        loadRecipeDetail(recipeId)
+    }
+
+    private fun loadRecipeDetail(recipeId: String) {
+        val api = RetrofitClient.create(IMealDbApi::class.java)
+        lifecycleScope.launch {
+            try {
+                val response = api.getRecipeDetail(recipeId)
+                val recipe = response.meals[0]
+                Log.d(LOGTAG, "Recipe: ${recipe.strMeal}")
+            } catch (e: Exception) {
+                if (e is CancellationException) throw e
+                Log.e(LOGTAG, "Unable to load recipe detail", e)
+            }
+        }
     }
 }
