@@ -37,6 +37,11 @@
             android:exported="false"
             android:label="@string/favorites_activity_title"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".SearchActivity"
+            android:exported="false"
+            android:label="@string/search_activity_title"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
