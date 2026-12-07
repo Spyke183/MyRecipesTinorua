@@ -2,12 +2,15 @@ package com.example.myrecipestinorua
 
 import android.os.Bundle
 import android.util.Log
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.databinding.DataBindingUtil
 import androidx.lifecycle.lifecycleScope
+import com.example.myrecipestinorua.data.db.FavoriteEntity
 import com.example.myrecipestinorua.data.remote.IMealDbApi
 import com.example.myrecipestinorua.data.remote.RetrofitClient
 import com.example.myrecipestinorua.databinding.ActivityRecipeDetailBinding
@@ -32,6 +35,12 @@ class RecipeDetailActivity : AppCompatActivity() {
     private lateinit var richIngredients: Array<String>
     private lateinit var lightIngredients: Array<String>
 
+    private val viewModel by viewModels<FavoriteViewModel> {
+        FavoriteViewModel.FavoriteViewModelFactory(
+            (application as MyRecipesApplication).database.favoriteDao()
+        )
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -51,6 +60,23 @@ class RecipeDetailActivity : AppCompatActivity() {
         // Retrieve activity extras
         val recipeId = intent.extras?.getString(RECIPE_ID_EXTRA_KEY) ?: ""
         Log.d(LOGTAG, "recipe id = $recipeId")
+
+        // Favorite button
+        viewModel.getFavorite(recipeId).observe(this) { favorite ->
+            binding.isFavorite = favorite != null
+        }
+        binding.favoriteBt.setOnClickListener {
+            val recipe = binding.recipe ?: return@setOnClickListener
+            viewModel.save(
+                FavoriteEntity(
+                    recipeId,
+                    recipe.strMeal.orEmpty(),
+                    recipe.strMealThumb.orEmpty(),
+                    System.currentTimeMillis()
+                )
+            )
+            Toast.makeText(this, R.string.favorite_added, Toast.LENGTH_SHORT).show()
+        }
 
         loadRecipeDetail(recipeId)
     }
