@@ -12,6 +12,9 @@
     <string name="favorite_add">Ajouter aux favoris</string>
     <string name="favorite_in">Dans vos favoris</string>
     <string name="favorite_added">Recette ajoutée aux favoris</string>
+    <string name="favorites_activity_title">Favorites</string>
+    <string name="no_favorite_title">Aucune recette favorite</string>
+    <string name="no_favorite_text">Touchez « Ajouter aux favoris » sur le détail d\'une recette pour la retrouver ici.</string>
 
     <string-array name="nutri_score_rating">
         <item>Très calorique</item>

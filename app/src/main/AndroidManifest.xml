@@ -32,6 +32,11 @@
             android:exported="false"
             android:label="@string/recipe_detail_activity_title"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".FavoritesActivity"
+            android:exported="false"
+            android:label="@string/favorites_activity_title"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
