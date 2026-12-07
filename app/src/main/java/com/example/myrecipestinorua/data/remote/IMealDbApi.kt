@@ -6,6 +6,7 @@ import retrofit2.http.Query
 // https://www.themealdb.com/api/json/v1/1/categories.php
 // https://www.themealdb.com/api/json/v1/1/filter.php?c=Seafood
 // https://www.themealdb.com/api/json/v1/1/lookup.php?i=52772
+// https://www.themealdb.com/api/json/v1/1/search.php?s=Arrabiata
 
 interface IMealDbApi {
     @GET("categories.php")
@@ -16,4 +17,7 @@ interface IMealDbApi {
 
     @GET("lookup.php")
     suspend fun getRecipeDetail(@Query("i") id: String) : RecipeDetailResponse
+
+    @GET("search.php")
+    suspend fun searchRecipes(@Query("s") name: String) : RecipesResponse
 }

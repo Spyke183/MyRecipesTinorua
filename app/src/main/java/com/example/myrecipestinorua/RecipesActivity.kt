@@ -57,9 +57,9 @@ class RecipesActivity : AppCompatActivity(), OnRecipeItemClickedListener {
             binding.loading = true
             try {
                 val response = api.getRecipesByCategory(categoryName)
-                recipes.addAll(response.meals)
+                recipes.addAll(response.meals ?: arrayListOf())
                 recipeAdapter.notifyDataSetChanged()
-                Log.d(LOGTAG, "Recipes: ${response.meals.size}")
+                Log.d(LOGTAG, "Recipes: ${recipes.size}")
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
                 Log.e(LOGTAG, "Unable to load recipes", e)

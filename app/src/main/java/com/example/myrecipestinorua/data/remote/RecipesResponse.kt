@@ -5,6 +5,6 @@ import com.google.gson.annotations.SerializedName
 
 data class RecipesResponse (
 
-  @SerializedName("meals" ) var meals : ArrayList<Recipe> = arrayListOf()
+  @SerializedName("meals" ) var meals : ArrayList<Recipe>? = arrayListOf()
 
 )
