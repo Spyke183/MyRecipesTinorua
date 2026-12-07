@@ -3,7 +3,9 @@ package com.example.myrecipestinorua
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
+import android.view.MenuItem
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -21,6 +23,7 @@ class MainActivity : AppCompatActivity(), OnCategoryItemClickedListener {
     private val LOGTAG = MainActivity::class.simpleName
 
     private lateinit var binding: ActivityMainBinding
+    private lateinit var drawerToggle: ActionBarDrawerToggle
     private lateinit var categoryAdapter: CategoryAdapter
     private var categories = arrayListOf<Category>()
 
@@ -34,6 +37,20 @@ class MainActivity : AppCompatActivity(), OnCategoryItemClickedListener {
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
+        }
+
+        // Init drawer menu
+        drawerToggle = ActionBarDrawerToggle(this, binding.drawerLayout, R.string.drawer_open, R.string.drawer_close)
+        binding.drawerLayout.addDrawerListener(drawerToggle)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        drawerToggle.syncState()
+        binding.navView.setNavigationItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.nav_search -> startActivity(Intent(this, SearchActivity::class.java))
+                R.id.nav_favorites -> startActivity(Intent(this, FavoritesActivity::class.java))
+            }
+            binding.drawerLayout.closeDrawers()
+            true
         }
 
         // Init recycler view
@@ -62,6 +79,12 @@ class MainActivity : AppCompatActivity(), OnCategoryItemClickedListener {
                 binding.loading = false
             }
         }
+    }
+
+    // the hamburger icon of the action bar opens the drawer menu
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (drawerToggle.onOptionsItemSelected(item)) return true
+        return super.onOptionsItemSelected(item)
     }
 
     override fun onCategoryItemClicked(category: Category) {
