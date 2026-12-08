@@ -18,6 +18,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 const val CATEGORY_NAME_EXTRA_KEY = "category_name_extra_key"
+const val CATEGORY_DESCRIPTION_EXTRA_KEY = "category_description_extra_key"
 
 class RecipesActivity : AppCompatActivity(), OnRecipeItemClickedListener {
     private val LOGTAG = RecipesActivity::class.simpleName
@@ -40,6 +41,7 @@ class RecipesActivity : AppCompatActivity(), OnRecipeItemClickedListener {
         // Retrieve activity extras
         val categoryName = intent.extras?.getString(CATEGORY_NAME_EXTRA_KEY) ?: ""
         setTitle(getString(R.string.recipes_activity_title, categoryName))
+        binding.description = intent.extras?.getString(CATEGORY_DESCRIPTION_EXTRA_KEY)
 
         // Init recycler view
         binding.recipesRv.setHasFixedSize(true)
