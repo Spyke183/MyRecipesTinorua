@@ -1,5 +1,8 @@
 package com.example.myrecipestinorua
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
@@ -78,6 +81,16 @@ class RecipeDetailActivity : AppCompatActivity() {
             Toast.makeText(this, R.string.favorite_added, Toast.LENGTH_SHORT).show()
         }
 
+        // Video button: an implicit intent opens the YouTube link
+        binding.videoBt.setOnClickListener {
+            val url = binding.recipe?.strYoutube ?: return@setOnClickListener
+            try {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+            } catch (e: ActivityNotFoundException) {
+                Toast.makeText(this, R.string.no_video_app, Toast.LENGTH_SHORT).show()
+            }
+        }
+
         loadRecipeDetail(recipeId)
     }
 
@@ -100,6 +113,11 @@ class RecipeDetailActivity : AppCompatActivity() {
                 binding.scoreValue = score
                 binding.scoreLabel = getRating(score, 100f)
                 binding.scoreColor = getScoreColor(score, 100f)
+                binding.tags = recipe.strTags.orEmpty().split(",")
+                    .map { it.trim() }
+                    .filter { it.isNotEmpty() }
+                    .joinToString(", ")
+                binding.hasVideo = !recipe.strYoutube.isNullOrEmpty()
                 binding.recipe = recipe
                 Log.d(LOGTAG, "Recipe: ${recipe.strMeal}, $calories kcal")
             } catch (e: Exception) {

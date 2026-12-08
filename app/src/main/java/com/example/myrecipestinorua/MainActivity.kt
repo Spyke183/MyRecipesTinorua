@@ -94,6 +94,7 @@ class MainActivity : AppCompatActivity(), OnCategoryItemClickedListener {
                 this,
                 RecipesActivity::class.java
             ).putExtra(CATEGORY_NAME_EXTRA_KEY, category.strCategory)
+                .putExtra(CATEGORY_DESCRIPTION_EXTRA_KEY, category.strCategoryDescription)
         )
     }
 }
