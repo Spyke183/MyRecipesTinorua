@@ -10,19 +10,19 @@ Projet de groupe du cours de développement mobile Android (M2 Expert en dévelo
 |---|---|---|
 | B1 | Application nommée « MyRecipes » | fait (v0.1) |
 | B2 | Écran « Categories » : liste des catégories avec leur vignette | fait (v0.1) |
-| B3 | Appui sur une catégorie : ouverture de ses recettes | à faire |
-| B4, B5 | Écran « \<CategoryName\> Recipes » : recettes d'une catégorie | à faire |
-| B6, B7 | Détail d'une recette avec son nutri-score | à faire |
-| B8 à B10 | Écran « Favorites », enregistré dans une base locale | à faire |
-| B11 | Écran « Search » : recherche d'une recette par son nom | à faire |
-| B12 | Menu hamburger : Categories, Search, Favorites | à faire |
+| B3 | Appui sur une catégorie : ouverture de ses recettes | fait (v1.0) |
+| B4, B5 | Écran « \<CategoryName\> Recipes » : recettes d'une catégorie | fait (v1.0) |
+| B6, B7 | Détail d'une recette avec son nutri-score | fait (v1.0) |
+| B8 à B10 | Écran « Favorites », enregistré dans une base locale | fait (v1.0) |
+| B11 | Écran « Search » : recherche d'une recette par son nom | fait (v1.0) |
+| B12 | Menu hamburger : Categories, Search, Favorites | fait (v1.0) |
 
 Le suivi détaillé est dans les [issues](https://github.com/Spyke183/MyRecipesTinorua/issues) et les [jalons](https://github.com/Spyke183/MyRecipesTinorua/milestones) du dépôt.
 
 ## Choix techniques
 
 - Kotlin, minSdk 26, écrans en layouts XML
-- Nutri-score affiché dans une vue personnalisée
+- Nutri-score affiché dans une vue personnalisée ; TheMealDB ne donnant pas les calories, elles sont estimées à partir des ingrédients
 - Favoris enregistrés avec Room
 - Retrofit et Gson pour l'API, RecyclerView et data binding pour les listes, Picasso pour les images, comme dans l'appli TMDB du cours
 
