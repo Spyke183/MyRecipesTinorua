@@ -9,6 +9,18 @@
     <string name="recipe_calories">≈ %1$d kcal par portion (estimation)</string>
     <string name="ingredients_title">Ingrédients</string>
     <string name="instructions_title">Instructions</string>
+    <string name="favorite_add">Ajouter aux favoris</string>
+    <string name="favorite_in">Dans vos favoris</string>
+    <string name="favorite_added">Recette ajoutée aux favoris</string>
+    <string name="favorites_activity_title">Favorites</string>
+    <string name="no_favorite_title">Aucune recette favorite</string>
+    <string name="favorite_added_at">Ajoutée le %1$s à %2$s</string>
+    <string name="delete_favorite_description">Retirer des favoris</string>
+    <string name="delete_favorite_title">Retirer des favoris ?</string>
+    <string name="delete_favorite_message">« %1$s » ne fera plus partie de vos recettes favorites.</string>
+    <string name="delete_favorite_confirm">Retirer</string>
+    <string name="delete_favorite_cancel">Annuler</string>
+    <string name="no_favorite_text">Touchez « Ajouter aux favoris » sur le détail d\'une recette pour la retrouver ici.</string>
 
     <string-array name="nutri_score_rating">
         <item>Très calorique</item>
