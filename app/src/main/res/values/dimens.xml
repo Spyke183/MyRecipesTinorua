@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <dimen name="category_name_text">22sp</dimen>
+    <dimen name="nutri_score_view_label">18sp</dimen>
+    <dimen name="recipe_name_text">18sp</dimen>
+    <dimen name="recipe_thumb_size">64dp</dimen>
+    <dimen name="recipe_photo_height">220dp</dimen>
+    <dimen name="recipe_detail_name_text">24sp</dimen>
+    <dimen name="recipe_detail_text">16sp</dimen>
+    <dimen name="section_title_text">20sp</dimen>
+    <dimen name="favorite_date_text">14sp</dimen>
 </resources>

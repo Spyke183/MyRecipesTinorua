@@ -1,4 +1,116 @@
 <resources>
     <string name="app_name">MyRecipes</string>
     <string name="main_activity_title">Categories</string>
+    <string name="recipes_activity_title">%1$s Recipes</string>
+    <string name="recipe_detail_activity_title">Recipe detail</string>
+    <string name="recipe_category">Catégorie : %1$s</string>
+    <string name="recipe_country">Pays : %1$s</string>
+    <string name="nutri_score_title">Nutri-score</string>
+    <string name="recipe_calories">≈ %1$d kcal par portion (estimation)</string>
+    <string name="ingredients_title">Ingrédients</string>
+    <string name="instructions_title">Instructions</string>
+    <string name="favorite_add">Ajouter aux favoris</string>
+    <string name="favorite_in">Dans vos favoris</string>
+    <string name="favorite_added">Recette ajoutée aux favoris</string>
+    <string name="favorites_activity_title">Favorites</string>
+    <string name="no_favorite_title">Aucune recette favorite</string>
+    <string name="favorite_added_at">Ajoutée le %1$s à %2$s</string>
+    <string name="delete_favorite_description">Retirer des favoris</string>
+    <string name="delete_favorite_title">Retirer des favoris ?</string>
+    <string name="delete_favorite_message">« %1$s » ne fera plus partie de vos recettes favorites.</string>
+    <string name="delete_favorite_confirm">Retirer</string>
+    <string name="delete_favorite_cancel">Annuler</string>
+    <string name="search_activity_title">Search</string>
+    <string name="drawer_subtitle">Des recettes du monde entier</string>
+    <string name="drawer_open">Ouvrir le menu</string>
+    <string name="drawer_close">Fermer le menu</string>
+    <string name="search_hint">Nom de la recette, en anglais</string>
+    <string name="search_button">Rechercher</string>
+    <string name="no_result_title">Aucune recette trouvée</string>
+    <string name="no_result_text">Aucun nom de recette ne contient « %1$s ». Essayez avec le nom anglais du plat.</string>
+    <string name="no_favorite_text">Touchez « Ajouter aux favoris » sur le détail d\'une recette pour la retrouver ici.</string>
+
+    <string-array name="nutri_score_rating">
+        <item>Très calorique</item>
+        <item>Calorique</item>
+        <item>Moyen</item>
+        <item>Léger</item>
+        <item>Très léger</item>
+    </string-array>
+
+    <string-array name="nutri_score_colors">
+        <item>-1092784</item>
+        <item>-22746</item>
+        <item>-4520</item>
+        <item>-6501275</item>
+        <item>-10044566</item>
+    </string-array>
+
+    <!-- ingredient name beginnings used to estimate the calories -->
+    <string-array name="rich_ingredients">
+        <item>butter</item>
+        <item>sugar</item>
+        <item>cream</item>
+        <item>chocolate</item>
+        <item>cheese</item>
+        <item>cheddar</item>
+        <item>parmesan</item>
+        <item>mozzarella</item>
+        <item>mascarpone</item>
+        <item>oil</item>
+        <item>lard</item>
+        <item>suet</item>
+        <item>ghee</item>
+        <item>bacon</item>
+        <item>sausage</item>
+        <item>chorizo</item>
+        <item>salami</item>
+        <item>mayonnaise</item>
+        <item>honey</item>
+        <item>syrup</item>
+        <item>caramel</item>
+        <item>pastry</item>
+        <item>condensed milk</item>
+        <item>coconut milk</item>
+        <item>nutella</item>
+    </string-array>
+
+    <string-array name="light_ingredients">
+        <item>tomato</item>
+        <item>onion</item>
+        <item>shallot</item>
+        <item>garlic</item>
+        <item>carrot</item>
+        <item>pepper</item>
+        <item>lettuce</item>
+        <item>spinach</item>
+        <item>kale</item>
+        <item>cucumber</item>
+        <item>courgette</item>
+        <item>zucchini</item>
+        <item>aubergine</item>
+        <item>broccoli</item>
+        <item>cauliflower</item>
+        <item>cabbage</item>
+        <item>celery</item>
+        <item>mushroom</item>
+        <item>leek</item>
+        <item>asparagus</item>
+        <item>pea</item>
+        <item>bean</item>
+        <item>lemon</item>
+        <item>lime</item>
+        <item>apple</item>
+        <item>pear</item>
+        <item>orange</item>
+        <item>berr</item>
+        <item>parsley</item>
+        <item>coriander</item>
+        <item>basil</item>
+        <item>mint</item>
+        <item>thyme</item>
+        <item>rosemary</item>
+        <item>ginger</item>
+        <item>chilli</item>
+    </string-array>
 </resources>
