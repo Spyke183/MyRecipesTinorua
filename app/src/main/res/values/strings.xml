@@ -21,6 +21,9 @@
     <string name="delete_favorite_confirm">Retirer</string>
     <string name="delete_favorite_cancel">Annuler</string>
     <string name="search_activity_title">Search</string>
+    <string name="drawer_subtitle">Des recettes du monde entier</string>
+    <string name="drawer_open">Ouvrir le menu</string>
+    <string name="drawer_close">Fermer le menu</string>
     <string name="search_hint">Nom de la recette, en anglais</string>
     <string name="search_button">Rechercher</string>
     <string name="no_result_title">Aucune recette trouvée</string>
