@@ -5,6 +5,7 @@
     <string name="recipe_detail_activity_title">Recipe detail</string>
     <string name="recipe_category">Catégorie : %1$s</string>
     <string name="recipe_country">Pays : %1$s</string>
+    <string name="recipe_tags">Tags : %1$s</string>
     <string name="nutri_score_title">Nutri-score</string>
     <string name="recipe_calories">≈ %1$d kcal par portion (estimation)</string>
     <string name="ingredients_title">Ingrédients</string>

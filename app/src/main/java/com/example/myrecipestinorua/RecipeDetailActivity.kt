@@ -100,6 +100,10 @@ class RecipeDetailActivity : AppCompatActivity() {
                 binding.scoreValue = score
                 binding.scoreLabel = getRating(score, 100f)
                 binding.scoreColor = getScoreColor(score, 100f)
+                binding.tags = recipe.strTags.orEmpty().split(",")
+                    .map { it.trim() }
+                    .filter { it.isNotEmpty() }
+                    .joinToString(", ")
                 binding.recipe = recipe
                 Log.d(LOGTAG, "Recipe: ${recipe.strMeal}, $calories kcal")
             } catch (e: Exception) {
