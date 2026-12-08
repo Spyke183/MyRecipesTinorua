@@ -3,4 +3,94 @@
     <string name="main_activity_title">Categories</string>
     <string name="recipes_activity_title">%1$s Recipes</string>
     <string name="recipe_detail_activity_title">Recipe detail</string>
+    <string name="recipe_category">Catégorie : %1$s</string>
+    <string name="recipe_country">Pays : %1$s</string>
+    <string name="nutri_score_title">Nutri-score</string>
+    <string name="recipe_calories">≈ %1$d kcal par portion (estimation)</string>
+    <string name="ingredients_title">Ingrédients</string>
+    <string name="instructions_title">Instructions</string>
+
+    <string-array name="nutri_score_rating">
+        <item>Très calorique</item>
+        <item>Calorique</item>
+        <item>Moyen</item>
+        <item>Léger</item>
+        <item>Très léger</item>
+    </string-array>
+
+    <string-array name="nutri_score_colors">
+        <item>-1092784</item>
+        <item>-22746</item>
+        <item>-4520</item>
+        <item>-6501275</item>
+        <item>-10044566</item>
+    </string-array>
+
+    <!-- ingredient name beginnings used to estimate the calories -->
+    <string-array name="rich_ingredients">
+        <item>butter</item>
+        <item>sugar</item>
+        <item>cream</item>
+        <item>chocolate</item>
+        <item>cheese</item>
+        <item>cheddar</item>
+        <item>parmesan</item>
+        <item>mozzarella</item>
+        <item>mascarpone</item>
+        <item>oil</item>
+        <item>lard</item>
+        <item>suet</item>
+        <item>ghee</item>
+        <item>bacon</item>
+        <item>sausage</item>
+        <item>chorizo</item>
+        <item>salami</item>
+        <item>mayonnaise</item>
+        <item>honey</item>
+        <item>syrup</item>
+        <item>caramel</item>
+        <item>pastry</item>
+        <item>condensed milk</item>
+        <item>coconut milk</item>
+        <item>nutella</item>
+    </string-array>
+
+    <string-array name="light_ingredients">
+        <item>tomato</item>
+        <item>onion</item>
+        <item>shallot</item>
+        <item>garlic</item>
+        <item>carrot</item>
+        <item>pepper</item>
+        <item>lettuce</item>
+        <item>spinach</item>
+        <item>kale</item>
+        <item>cucumber</item>
+        <item>courgette</item>
+        <item>zucchini</item>
+        <item>aubergine</item>
+        <item>broccoli</item>
+        <item>cauliflower</item>
+        <item>cabbage</item>
+        <item>celery</item>
+        <item>mushroom</item>
+        <item>leek</item>
+        <item>asparagus</item>
+        <item>pea</item>
+        <item>bean</item>
+        <item>lemon</item>
+        <item>lime</item>
+        <item>apple</item>
+        <item>pear</item>
+        <item>orange</item>
+        <item>berr</item>
+        <item>parsley</item>
+        <item>coriander</item>
+        <item>basil</item>
+        <item>mint</item>
+        <item>thyme</item>
+        <item>rosemary</item>
+        <item>ginger</item>
+        <item>chilli</item>
+    </string-array>
 </resources>

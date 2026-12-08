@@ -1,21 +1,154 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".RecipeDetailActivity">
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <TextView
-        android:id="@+id/recipe_id_tv"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textSize="@dimen/recipe_name_text"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:text="recipe_id" />
+    <data>
+        <import type="android.view.View" />
+        <variable name="loading" type="boolean" />
+        <variable name="recipe" type="com.example.myrecipestinorua.data.remote.RecipeDetail" />
+        <variable name="ingredients" type="String" />
+        <variable name="calories" type="String" />
+        <variable name="scoreLabel" type="String" />
+        <variable name="scoreColor" type="int" />
+        <variable name="scoreValue" type="float" />
+    </data>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/main"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".RecipeDetailActivity">
+
+        <ScrollView
+            android:id="@+id/detail_sv"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="@{recipe == null ? View.INVISIBLE : View.VISIBLE}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <ImageView
+                    android:id="@+id/photo_iv"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/recipe_photo_height"
+                    android:scaleType="centerCrop"
+                    app:imageUrl="@{recipe.strMealThumb}" />
+
+                <TextView
+                    android:id="@+id/name_tv"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@{recipe.strMeal}"
+                    android:textSize="@dimen/recipe_detail_name_text"
+                    android:textStyle="bold"
+                    tools:text="Recipe name" />
+
+                <TextView
+                    android:id="@+id/category_tv"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@{@string/recipe_category(recipe.strCategory)}"
+                    android:textSize="@dimen/recipe_detail_text"
+                    tools:text="Catégorie : Dessert" />
+
+                <TextView
+                    android:id="@+id/country_tv"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@{@string/recipe_country(recipe.strCountry)}"
+                    android:textSize="@dimen/recipe_detail_text"
+                    tools:text="Pays : United Kingdom" />
+
+                <TextView
+                    android:id="@+id/nutri_score_title_tv"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="@string/nutri_score_title"
+                    android:textSize="@dimen/section_title_text"
+                    android:textStyle="bold" />
+
+                <com.example.myrecipestinorua.NutriScoreView
+                    android:id="@+id/nutri_score_nsv"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@color/gray_400"
+                    app:scoreColor="@{scoreColor}"
+                    app:scoreLabel="@{scoreLabel ?? ``}"
+                    app:scoreValue="@{scoreValue}" />
+
+                <TextView
+                    android:id="@+id/calories_tv"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@{calories}"
+                    android:textSize="@dimen/recipe_detail_text"
+                    tools:text="≈ 450 kcal par portion (estimation)" />
+
+                <TextView
+                    android:id="@+id/ingredients_title_tv"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="@string/ingredients_title"
+                    android:textSize="@dimen/section_title_text"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/ingredients_tv"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:lineSpacingExtra="4dp"
+                    android:text="@{ingredients}"
+                    android:textSize="@dimen/recipe_detail_text"
+                    tools:text="Ingredients" />
+
+                <TextView
+                    android:id="@+id/instructions_title_tv"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="@string/instructions_title"
+                    android:textSize="@dimen/section_title_text"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/instructions_tv"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:lineSpacingExtra="4dp"
+                    android:text="@{recipe.strInstructions}"
+                    android:textSize="@dimen/recipe_detail_text"
+                    tools:text="Instructions" />
+
+            </LinearLayout>
+        </ScrollView>
+
+        <ProgressBar
+            android:id="@+id/progress_wheel"
+            style="?android:attr/progressBarStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="@{loading ? View.VISIBLE : View.GONE}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
