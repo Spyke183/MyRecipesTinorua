@@ -13,6 +13,8 @@
         <variable name="scoreColor" type="int" />
         <variable name="scoreValue" type="float" />
         <variable name="isFavorite" type="boolean" />
+        <variable name="tags" type="String" />
+        <variable name="hasVideo" type="boolean" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -70,6 +72,23 @@
                     android:text="@{@string/recipe_country(recipe.strCountry)}"
                     android:textSize="@dimen/recipe_detail_text"
                     tools:text="Pays : United Kingdom" />
+
+                <TextView
+                    android:id="@+id/tags_tv"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@{@string/recipe_tags(tags)}"
+                    android:textSize="@dimen/recipe_detail_text"
+                    android:visibility="@{tags == null || tags.isEmpty() ? View.GONE : View.VISIBLE}"
+                    tools:text="Tags : Tart, Baking, Fruity" />
+
+                <Button
+                    android:id="@+id/video_bt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/video_button"
+                    android:visibility="@{hasVideo ? View.VISIBLE : View.GONE}" />
 
                 <TextView
                     android:id="@+id/nutri_score_title_tv"

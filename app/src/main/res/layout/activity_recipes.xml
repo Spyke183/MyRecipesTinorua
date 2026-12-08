@@ -6,6 +6,7 @@
     <data>
         <import type="android.view.View" />
         <variable name="loading" type="boolean" />
+        <variable name="description" type="String" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -13,6 +14,23 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         tools:context=".RecipesActivity">
+
+        <TextView
+            android:id="@+id/description_tv"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="16dp"
+            android:ellipsize="end"
+            android:maxLines="3"
+            android:text="@{description}"
+            android:textSize="@dimen/recipe_detail_text"
+            android:visibility="@{description == null || description.isEmpty() ? View.GONE : View.VISIBLE}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Category description" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recipes_rv"
@@ -24,7 +42,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toBottomOf="@+id/description_tv" />
 
         <ProgressBar
             android:id="@+id/progress_wheel"
